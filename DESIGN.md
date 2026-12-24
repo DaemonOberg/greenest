@@ -1,0 +1,222 @@
+# Greenest - Design
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Main {
+        +main(String[] args)$ void
+    }
+
+    class ConsoleMenu {
+        -PlantService plantService
+        +start() void
+    }
+
+    class PlantService {
+        -PlantRepository plantRepository
+        -WateringRepository wateringRepository
+        +getAllPlants() List~Plant~
+        +findPlantByName(String name) List~Plant~
+        +registerPlant(Plant plant) void
+        +updatePlant(Plant plant) void
+        +deletePlant(int id) void
+        +registerWatering(WateringRecord record) void
+        +getWateringHistory(int plantId) List~WateringRecord~
+    }
+
+    class Plant {
+        <<abstract>>
+        -int id
+        -String name
+        -double height
+        #Plant(String name, double height)
+        #Plant(int id, String name, double height)
+        +getId() int
+        +getName() String
+        +getHeight() double
+        +setName(String name) void
+        +setHeight(double height) void
+    }
+
+    class LiquidRequirement {
+        <<interface>>
+        +calculateDailyRequirement()* double
+        +getLiquidType()* LiquidType
+    }
+
+    class Palm {
+        +Palm(String name, double height)
+        +Palm(int id, String name, double height)
+        +calculateDailyRequirement() double
+        +getLiquidType() LiquidType
+    }
+
+    class Cactus {
+        +Cactus(String name, double height)
+        +Cactus(int id, String name, double height)
+        +calculateDailyRequirement() double
+        +getLiquidType() LiquidType
+    }
+
+    class CarnivorousPlant {
+        +CarnivorousPlant(String name, double height)
+        +CarnivorousPlant(int id, String name, double height)
+        +calculateDailyRequirement() double
+        +getLiquidType() LiquidType
+    }
+
+    class LiquidType {
+        <<enumeration>>
+        TAP_WATER
+        MINERAL_WATER
+        PROTEIN_DRINK
+    }
+
+    class DatabaseConnection {
+        +getConnection() Connection
+    }
+
+    class PlantRepository {
+        -DatabaseConnection databaseConnection
+        +findAll() List~Plant~
+        +findByName(String name) List~Plant~
+        +save(Plant plant) void
+        +update(Plant plant) void
+        +delete(int id) void
+    }
+
+    class WateringRecord {
+        -int id
+        -int plantId
+        -LocalDate wateringDate
+        -LiquidType liquidType
+        -double amount
+        +WateringRecord(int plantId, LocalDate wateringDate, LiquidType liquidType, double amount)
+        +WateringRecord(int id, int plantId, LocalDate wateringDate, LiquidType liquidType, double amount)
+        +getId() int
+        +getPlantId() int
+        +getWateringDate() LocalDate
+        +getLiquidType() LiquidType
+        +getAmount() double
+    }
+
+    class WateringRepository {
+        -DatabaseConnection databaseConnection
+        +save(WateringRecord record) void
+        +findByPlantId(int plantId) List~WateringRecord~
+    }
+
+    Plant ..|> LiquidRequirement
+    Plant <|-- Palm
+    Plant <|-- Cactus
+    Plant <|-- CarnivorousPlant
+
+    LiquidRequirement ..> LiquidType
+
+    Main ..> ConsoleMenu
+    Main ..> PlantService
+    Main ..> PlantRepository
+    Main ..> WateringRepository
+    Main ..> DatabaseConnection
+
+    ConsoleMenu --> PlantService
+    PlantService --> PlantRepository
+    PlantService --> WateringRepository
+    PlantService ..> Plant
+    PlantService ..> WateringRecord
+
+    PlantRepository --> DatabaseConnection
+    PlantRepository ..> Plant
+
+    WateringRepository --> DatabaseConnection
+    WateringRepository ..> WateringRecord
+
+    Plant "1" -- "0..*" WateringRecord
+    WateringRecord --> LiquidType
+```
+
+## Class Responsibilities
+
+| Class | Responsibility |
+|---|---|
+| Main | Application startup and initialization |
+| ConsoleMenu | User interaction and menu navigation |
+| PlantService | Business logic and input validation |
+| Plant | Shared plant attributes and methods |
+| Palm | Palm-specific liquid requirements |
+| Cactus | Cactus-specific liquid requirements |
+| CarnivorousPlant | Carnivorous plant-specific liquid requirements |
+| LiquidRequirement | Contract for liquid requirement calculations |
+| LiquidType | Available liquid types |
+| DatabaseConnection | Database connectivity |
+| PlantRepository | Plant database operations |
+| WateringRecord | Individual watering event |
+| WateringRepository | Watering journal database operations |
+
+## Architecture
+
+- Presentation Layer: ConsoleMenu
+- Business Logic Layer: PlantService
+- Domain Model: Plant, Palm, Cactus, CarnivorousPlant, LiquidRequirement, LiquidType, WateringRecord
+- Data Access Layer: DatabaseConnection, PlantRepository, WateringRepository
+- Database: PostgreSQL
+
+## Liquid Requirements
+
+| Plant Type | Daily Requirement | Liquid Type |
+|---|---|---|
+| Palm | 0.5 * height | Tap water |
+| Cactus | 0.02 liters | Mineral water |
+| CarnivorousPlant | 0.1 + 0.2 * height | Protein drink |
+
+Height is measured in meters.
+Daily liquid requirements are measured in liters.
+
+## Design Decisions
+
+### Encapsulation
+
+Plant attributes are private and accessed through public getters and setters where appropriate.
+
+### Inheritance
+
+Plant is an abstract superclass containing common attributes and methods shared by all plant subclasses.
+
+### Interfaces
+
+LiquidRequirement defines a common contract for calculating daily liquid requirements and identifying liquid types.
+
+### Polymorphism
+
+Each plant subclass provides its own implementation of the methods defined by LiquidRequirement.
+
+### Separation of Concerns
+
+User interaction, business logic, domain models and database operations are separated into different classes.
+
+### Extensibility
+
+New plant types can be introduced by extending Plant and implementing the required liquid calculation methods without modifying existing plant calculations.
+
+Plant registration and database mapping may require additional changes when introducing new plant types.
+
+### Database Design
+
+Plants and watering records are stored in separate related database tables.
+
+Each plant has a unique identifier. Watering records reference their associated plant through a foreign key.
+
+Database credentials are stored outside the source code.
+
+### Pending Design Details
+
+- Generated database ID handling
+- Calculation constants
+- Input validation rules
+- SQL exception handling
+- Repository method signatures
+- Database mapping
+- Watering journal queries

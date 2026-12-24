@@ -44,3 +44,52 @@
 - Complete Issue #1 – Initialize Maven project.
 - Start Issue #2 – Design plant class structure.
 - Plan the object-oriented structure of the application, including classes, inheritance, interfaces, and polymorphism.
+
+
+## 2026-12-24
+
+### Issue #2 - Design plant class structure
+
+#### Completed
+
+- Identified 11 classes, one interface and one enum.
+- Identified common plant attributes.
+- Designed inheritance between plant classes.
+- Planned interfaces and polymorphism.
+- Defined class responsibilities.
+- Planned the application architecture.
+- Created DESIGN.md with a Mermaid class diagram.
+- Reviewed the object-oriented design.
+- Completed all seven acceptance criteria.
+
+#### What I learned
+
+- How to represent classes, attributes and methods in UML.
+- How inheritance and interface realization are represented.
+- How abstract classes and interfaces work together.
+- How encapsulation reduces direct access to attributes.
+- How polymorphism allows different plant types to provide their own behavior.
+- How separating responsibilities makes an application easier to maintain and extend.
+- How to create class diagrams using Mermaid.
+
+#### Challenges
+
+- Understanding the differences between inheritance and interface realization.
+- Understanding UML visibility modifiers.
+- Understanding constructor responsibilities in subclasses.
+- Separating business logic from database operations.
+
+#### Solutions
+
+- Used practical examples and repetitions to understand object-oriented concepts.
+- Planned shared attributes and methods in an abstract Plant class.
+- Defined LiquidRequirement as a common interface.
+- Separated presentation, business logic and data access.
+- Documented the planned architecture and class relationships in DESIGN.md.
+
+#### Next steps
+
+- Implement the abstract Plant class.
+- Declare common plant attributes.
+- Implement constructors, getters and setters.
+- Verify encapsulation and object initialization.
