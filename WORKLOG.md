@@ -93,3 +93,48 @@
 - Declare common plant attributes.
 - Implement constructors, getters and setters.
 - Verify encapsulation and object initialization.
+
+## 2026-12-27
+
+### Issue #3 - Implement base plant class
+
+#### Completed
+
+- Created the `feature/plant-model` feature branch.
+- Implemented the abstract `Plant` class.
+- Defined private attributes for ID, name and height.
+- Implemented two protected constructors using constructor overloading.
+- Implemented public getters and setters.
+- Verified constructors, getters and setters through manual testing.
+- Reviewed the implementation against the UML class diagram.
+- Removed temporary test code and formatted the Java files.
+- Successfully compiled the project using Maven.
+
+#### What I learned
+
+- How abstract classes provide a common foundation for subclasses.
+- How encapsulation protects attributes from direct access.
+- How constructor overloading supports different initialization scenarios.
+- How the `this` keyword distinguishes instance fields from parameters.
+- How getters retrieve values and setters modify existing values.
+- How to perform a clean compilation using Maven.
+
+#### Challenges
+
+- Understanding constructor syntax and parameter assignment.
+- Understanding how to test an abstract class.
+- Understanding how to call setters on an existing object.
+- Configuring Maven for command-line usage.
+
+#### Solutions
+
+- Practiced constructor syntax and the use of `this`.
+- Used temporary anonymous subclasses to test the abstract class.
+- Verified attribute values before and after calling setters.
+- Configured `MAVEN_HOME` and added Maven to the system's user PATH.
+
+#### Next steps
+
+- Implement the Palm, Cactus and CarnivorousPlant subclasses.
+- Practice inheritance using `extends` and `super`.
+- Continue development on the `feature/plant-model` branch.
