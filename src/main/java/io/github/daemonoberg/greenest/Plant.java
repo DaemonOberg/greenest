@@ -1,6 +1,6 @@
 package io.github.daemonoberg.greenest;
 
-public abstract class Plant {
+public abstract class Plant implements LiquidRequirement {
     private int id;
     private String name;
     private double height;

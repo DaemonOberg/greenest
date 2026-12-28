@@ -184,3 +184,61 @@
 - Implement the LiquidRequirement interface.
 - Apply polymorphism to the plant model.
 - Continue development on the feature/plant-model branch.
+
+## 2026-12-29
+
+### Issue #5 - Implement interface, enum and polymorphism
+
+#### Completed
+
+- Created the LiquidType enum with TAP_WATER, MINERAL_WATER and PROTEIN_DRINK.
+- Created the LiquidRequirement interface.
+- Defined common methods for calculating daily liquid requirements and retrieving liquid types.
+- Implemented the LiquidRequirement interface in the abstract Plant class.
+- Implemented the required methods in Palm, Cactus and CarnivorousPlant using @Override.
+- Implemented plant-specific liquid types using the enum.
+- Added temporary UnsupportedOperationException implementations for the calculation methods in preparation for TDD.
+- Demonstrated polymorphism using Plant as a common reference type.
+- Verified the correct liquid type for all four original plants.
+- Added explanatory comments for interfaces and polymorphism.
+- Verified successful compilation of all seven Java source files using Maven.
+- Verified successful program execution with exit code 0.
+- Reviewed the implementation against DESIGN.md.
+- Reviewed all seven changed Java files using Git.
+- Corrected the missing final newline in LiquidRequirement.java.
+- Verified and checked off all 11 acceptance criteria.
+
+#### What I learned
+
+- How enums represent a fixed set of predefined values.
+- How interfaces define a common contract between classes.
+- How abstract classes can implement interfaces without implementing every required method.
+- How concrete subclasses provide implementations of interface methods.
+- How @Override helps verify method implementations.
+- How polymorphism allows different object types to share a common reference type.
+- How Java selects overridden methods based on the actual object type.
+- How git diff HEAD displays staged and unstaged changes compared to the latest commit.
+
+#### Challenges
+
+- Understanding the relationship between interfaces, abstract classes and concrete subclasses.
+- Understanding the difference between a reference type and an actual object type.
+- Understanding how Java selects the correct overridden method.
+- Implementing the interface without completing the calculation logic before TDD.
+
+#### Solutions
+
+- Practiced interface and polymorphism concepts through knowledge checks and repetition.
+- Implemented a common interface through the abstract Plant class.
+- Created four plant objects using Plant as their common reference type.
+- Called getLiquidType() on each plant object and verified the returned values.
+- Used temporary UnsupportedOperationException implementations to avoid incorrect calculation results.
+- Verified the implementation through Maven compilation, manual testing and Git review.
+
+#### Next steps
+
+- Implement named constants for plant-specific liquid calculations.
+- Ensure consistent measurement units in liters and meters.
+- Verify constant values against the assignment specifications.
+- Prepare the calculation methods for test-driven development.
+- Continue development on the feature/plant-model branch.

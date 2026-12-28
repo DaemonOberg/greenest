@@ -8,4 +8,14 @@ public class Cactus extends Plant {
     public Cactus(int id, String name, double height) {
         super(id, name, height);
     }
+
+    @Override
+    public double calculateDailyRequirement() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public LiquidType getLiquidType() {
+        return LiquidType.MINERAL_WATER;
+    }
 }
