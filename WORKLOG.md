@@ -138,3 +138,49 @@
 - Implement the Palm, Cactus and CarnivorousPlant subclasses.
 - Practice inheritance using `extends` and `super`.
 - Continue development on the `feature/plant-model` branch.
+
+## 2026-12-28
+
+### Issue #4 - Implement plant subclasses
+
+#### Completed
+- Synchronized the project with the desktop development environment.
+- Configured Maven command-line access on the desktop.
+- Implemented the Palm, Cactus and CarnivorousPlant subclasses.
+- Applied inheritance using the abstract Plant superclass.
+- Implemented overloaded constructors using super().
+- Added a short comment explaining inheritance.
+- Verified object initialization and inherited getter methods.
+- Tested the Palm constructor with an explicit ID.
+- Successfully verified all 15 expected values through manual testing.
+- Removed temporary test code.
+- Improved code formatting and readability.
+- Reviewed IntelliJ warnings and verified the implementation against DESIGN.md.
+- Successfully completed a clean Maven compilation and verified application startup.
+- Completed all eight acceptance criteria.
+
+#### What I learned
+- Inheritance using the extends keyword.
+- Calling superclass constructors using super().
+- Constructor overloading in subclasses.
+- Reusing inherited methods without duplicating code.
+- Creating objects from concrete subclasses.
+- Verifying object initialization through manual testing.
+
+#### Challenges
+- Understanding the relationship between superclass and subclass constructors.
+- Understanding how inherited attributes are initialized.
+- Understanding how to instantiate objects using overloaded constructors.
+- Configuring Maven command-line access on the desktop.
+
+#### Solutions
+- Practiced constructor syntax and super() calls.
+- Created temporary plant objects to verify inherited methods.
+- Tested constructors with and without an explicit ID.
+- Configured MAVEN_HOME and the user PATH.
+- Verified the implementation through compilation and manual testing.
+
+#### Next steps
+- Implement the LiquidRequirement interface.
+- Apply polymorphism to the plant model.
+- Continue development on the feature/plant-model branch.
