@@ -16,7 +16,7 @@ public class Palm extends Plant {
 
     @Override
     public double calculateDailyRequirement() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return getHeight() * LITERS_PER_METER;
     }
 
     @Override
@@ -24,3 +24,4 @@ public class Palm extends Plant {
         return LiquidType.TAP_WATER;
     }
 }
+
