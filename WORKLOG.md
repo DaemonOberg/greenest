@@ -242,3 +242,46 @@
 - Verify constant values against the assignment specifications.
 - Prepare the calculation methods for test-driven development.
 - Continue development on the feature/plant-model branch.
+
+### Issue #6 - Implement calculation constants
+
+#### Completed
+- Defined named constants for Palm, CarnivorousPlant and Cactus.
+- Used private static final double for all calculation constants.
+- Applied descriptive constant names using UPPER_SNAKE_CASE.
+- Separated the base liquid requirement from the height-dependent requirement in CarnivorousPlant.
+- Verified consistent measurement units in liters and meters.
+- Verified all four constant values against the assignment specifications.
+- Improved formatting consistency across the plant subclasses.
+- Verified successful compilation using `mvn clean compile`.
+- Reviewed source code changes using `git diff HEAD`.
+- Verified all eight acceptance criteria.
+
+#### What I learned
+- How to declare and use named constants in Java.
+- The purpose of private, static and final.
+- The difference between class-level and instance-level fields.
+- Java naming conventions for constants.
+- How named constants improve readability and maintainability.
+- The importance of consistent measurement units.
+- How to convert centimeters to meters.
+
+#### Challenges
+- Understanding the difference between static and final.
+- Choosing descriptive constant names.
+- Separating fixed and height-dependent calculation values.
+- Distinguishing plant height from daily liquid requirements.
+
+#### Solutions
+- Practiced constant declarations and access modifiers.
+- Used separate constants for individual calculation values.
+- Reviewed measurement units and naming conventions.
+- Compared constant values with the assignment specifications.
+- Verified compilation and reviewed the implementation.
+
+#### Next steps
+- Configure JUnit 5 using Maven.
+- Create automated unit tests.
+- Apply test-driven development using RED, GREEN and REFACTOR.
+- Implement the first plant-specific liquid requirement calculation using named constants.
+- Continue development on the feature/plant-model branch.

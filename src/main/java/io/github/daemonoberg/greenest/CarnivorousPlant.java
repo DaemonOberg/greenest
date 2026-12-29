@@ -1,6 +1,10 @@
 package io.github.daemonoberg.greenest;
 
 public class CarnivorousPlant extends Plant {
+
+    private static final double LITERS_PER_METER = 0.2;
+    private static final double BASE_LITERS_PER_DAY = 0.1;
+
     public CarnivorousPlant(String name, double height) {
         super(name, height);
     }

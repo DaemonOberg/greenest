@@ -48,6 +48,7 @@ classDiagram
     }
 
     class Palm {
+        -double LITERS_PER_METER$
         +Palm(String name, double height)
         +Palm(int id, String name, double height)
         +calculateDailyRequirement() double
@@ -55,6 +56,7 @@ classDiagram
     }
 
     class Cactus {
+        -double LITERS_PER_DAY$
         +Cactus(String name, double height)
         +Cactus(int id, String name, double height)
         +calculateDailyRequirement() double
@@ -62,6 +64,8 @@ classDiagram
     }
 
     class CarnivorousPlant {
+        -double LITERS_PER_METER$
+        -double BASE_LITERS_PER_DAY$
         +CarnivorousPlant(String name, double height)
         +CarnivorousPlant(int id, String name, double height)
         +calculateDailyRequirement() double
@@ -175,6 +179,21 @@ classDiagram
 Height is measured in meters.
 Daily liquid requirements are measured in liters.
 
+## Calculation Constants
+
+| Class | Constant | Value | Unit |
+|---|---|---|---|
+| Palm | LITERS_PER_METER | 0.5 | Liters per meter per day |
+| Cactus | LITERS_PER_DAY | 0.02 | Liters per day |
+| CarnivorousPlant | LITERS_PER_METER | 0.2 | Liters per meter per day |
+| CarnivorousPlant | BASE_LITERS_PER_DAY | 0.1 | Liters per day |
+
+All calculation constants are declared as `private static final double` and follow the UPPER_SNAKE_CASE naming convention.
+
+The constants are defined in their respective plant subclasses.
+
+The constants have been implemented, while the calculation methods will be completed through test-driven development.
+
 ## Design Decisions
 
 ### Encapsulation
@@ -192,6 +211,21 @@ LiquidRequirement defines a common contract for calculating daily liquid require
 ### Polymorphism
 
 Each plant subclass provides its own implementation of the methods defined by LiquidRequirement.
+
+### Calculation Constants
+
+Named constants are used for fixed calculation values to avoid magic numbers and improve readability, consistency and maintainability.
+
+The constants are declared using:
+
+- `private` to restrict direct access to the declaring class.
+- `static` to associate each constant with its class rather than individual objects.
+- `final` to prevent reassignment.
+- `double` to represent decimal liquid requirement values.
+
+Each plant subclass defines its own calculation constants because liquid requirements differ between plant types.
+
+The fixed base requirement and the height-dependent requirement in CarnivorousPlant are represented by separate constants.
 
 ### Separation of Concerns
 
@@ -214,9 +248,9 @@ Database credentials are stored outside the source code.
 ### Pending Design Details
 
 - Generated database ID handling
-- Calculation constants
 - Input validation rules
 - SQL exception handling
 - Repository method signatures
 - Database mapping
 - Watering journal queries
+
