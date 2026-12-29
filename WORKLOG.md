@@ -285,3 +285,73 @@
 - Apply test-driven development using RED, GREEN and REFACTOR.
 - Implement the first plant-specific liquid requirement calculation using named constants.
 - Continue development on the feature/plant-model branch.
+
+### Issue #7 - Configure JUnit and implement TDD
+
+#### Completed
+- Configured JUnit 5 (5.13.4) and Maven Surefire (3.5.4).
+- Configured the Maven test directory.
+- Created the PalmTest class with three independent unit tests.
+- Tested daily liquid requirements, height modification and proportional calculations.
+- Implemented the first plant-specific calculation using TDD.
+- Used the inherited height getter and a named constant.
+- Improved test method names, variable names and code formatting.
+- Verified all three unit tests using IntelliJ and Maven.
+
+#### Test-Driven Development
+
+**RED**
+- Created three unit tests before implementing the palm calculation.
+- Executed the tests using `mvn test`.
+- Verified that all three tests produced an UnsupportedOperationException because the calculation was not implemented.
+- Recorded the RED phase in commit `74bfb70`.
+
+**GREEN**
+- Implemented the palm calculation using `getHeight()` and `LITERS_PER_METER`.
+- Executed the same three unit tests without modifying their expected results.
+- Verified that all three tests passed.
+- Recorded the GREEN phase in commit `6e41d70`.
+
+**REFACTOR**
+- Reviewed the production code and retained the existing calculation because it was already simple and readable.
+- Improved the first test method name.
+- Renamed local variables to improve readability.
+- Added blank lines between test methods and logical test phases.
+- Preserved the existing test logic and expected results.
+- Verified that all three tests continued to pass using IntelliJ and Maven.
+
+#### Test Results
+
+| Phase | Tests | Passed | Failures | Errors | Skipped |
+|---|---:|---:|---:|---:|---:|
+| RED | 3 | 0 | 0 | 3 | 0 |
+| GREEN | 3 | 3 | 0 | 0 | 0 |
+| REFACTOR | 3 | 3 | 0 | 0 | 0 |
+
+#### What I learned and reinforced
+- Applied my existing knowledge of Test-Driven Development in the Greenest project.
+- Reinforced my understanding of the RED, GREEN and REFACTOR development cycle.
+- Practiced configuring and executing JUnit 5 tests using Maven.
+- Reinforced the Arrange, Act and Assert testing pattern.
+- Improved my ability to write independent tests for different calculation scenarios.
+- Practiced verifying behavior after modifying an object's state.
+- Reinforced Java naming conventions and refactoring practices.
+- Practiced documenting the TDD process through separate Git commits.
+
+#### Challenges
+- Understanding the difference between expected and actual test results.
+- Understanding how getters and setters affect an object's state.
+- Creating independent tests for different calculation scenarios.
+- Maintaining consistent Java naming conventions.
+
+#### Solutions
+- Reviewed calculation formulas and expected results before writing assertions.
+- Used separate Palm objects for each test.
+- Applied descriptive method and variable names.
+- Used automated tests to verify behavior before and after refactoring.
+
+#### Next steps
+- Complete the remaining plant-specific calculation methods.
+- Create automated unit tests for Cactus and CarnivorousPlant.
+- Verify the expected liquid requirements for all four original plants.
+- Continue development on the feature/plant-model branch.
