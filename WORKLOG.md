@@ -451,3 +451,99 @@
 - Verify database connectivity from Java.
 - Implement controlled SQL exception handling.
 - Continue development on the feature/database branch.
+
+### Issue #10 - Implement database connection
+
+#### Completed
+
+- Synchronized the project with the laptop development environment.
+- Installed and configured PostgreSQL and pgAdmin 4 on the laptop.
+- Verified that schema.sql could recreate the plants table.
+- Inserted and verified all four original plants in the local database.
+- Added the PostgreSQL JDBC dependency (42.7.15) to pom.xml.
+- Verified the dependency using `mvn dependency:tree`.
+- Configured GREENEST_DB_USER and GREENEST_DB_PASSWORD as environment variables.
+- Verified that Java could access the environment variables without exposing the password.
+- Implemented the DatabaseConnection class.
+- Centralized the JDBC connection URL and credential retrieval.
+- Implemented the getConnection() instance method using DriverManager.
+- Used try-with-resources to automatically close database connections.
+- Implemented controlled SQLException handling.
+- Implemented connection validation using Connection.isValid(2).
+- Added separate success and error messages.
+- Verified successful JDBC connectivity to PostgreSQL.
+- Tested error handling by temporarily stopping the PostgreSQL service.
+- Restarted PostgreSQL and verified restored database connectivity.
+- Verified that all five existing JUnit tests passed after implementing DatabaseConnection.
+- Verified that all four original plant calculations remained correct.
+- Updated DESIGN.md with JDBC implementation, connection verification and design decisions.
+- Verified all nine technical acceptance criteria.
+
+#### Connection Test Results
+
+| Test | Database Status | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| Positive Test | Online | Successful connection | Connection established and validated | Passed |
+| Negative Test | Offline | Controlled error handling | SQLException caught and error message displayed | Passed |
+| Recovery Test | Restarted | Successful connection restored | Connection established and validated | Passed |
+
+All three manual database connection tests passed.
+
+The application completed all three tests with exit code 0.
+
+The separate condition where Connection.isValid() returns false has not been independently tested.
+
+#### What I Learned and Reinforced
+
+- How JDBC enables communication between Java and relational databases.
+- How to configure the PostgreSQL JDBC driver using Maven.
+- How a JDBC connection URL is structured.
+- How to retrieve environment variables using System.getenv().
+- Why database credentials should be stored outside the source code.
+- How DriverManager establishes database connections.
+- How Connection represents an active database connection.
+- How to return a Connection object from a method.
+- How checked exceptions are declared using throws SQLException.
+- How try-with-resources automatically closes JDBC resources.
+- The difference between conditional handling using if-else and exception handling using try-catch.
+- How Connection.isValid() verifies connection validity.
+- The difference between System.out and System.err.
+- How positive, negative and recovery testing verify application behavior.
+- How centralized database connectivity supports separation of concerns and code reuse.
+
+#### Challenges
+
+- Configuring the PostgreSQL JDBC dependency in the correct section of pom.xml.
+- Configuring and verifying environment variables.
+- Understanding how to return a Connection object.
+- Understanding the difference between static methods and instance methods.
+- Understanding how try-with-resources manages database connections.
+- Distinguishing between an invalid connection and a SQLException.
+- Implementing appropriate success and error messages.
+
+#### Solutions
+
+- Reviewed the Maven dependency structure and verified the JDBC dependency.
+- Configured environment variables outside the Java source code.
+- Verified credential availability without displaying the database password.
+- Implemented a separate DatabaseConnection class with a public instance method.
+- Used DriverManager.getConnection() to establish database connections.
+- Applied try-with-resources to manage the connection lifecycle.
+- Used if-else to handle connection validation results.
+- Used try-catch to handle SQL exceptions.
+- Used System.err to display controlled error messages.
+- Performed positive, negative and recovery tests without modifying the source code or database credentials.
+- Verified existing plant calculations through automated tests and manual program execution.
+
+#### Next Steps
+
+- Implement the PlantRepository class.
+- Implement CRUD operations using JDBC.
+- Use PreparedStatement for parameterized SQL queries.
+- Use ResultSet to retrieve database records.
+- Map database records to the appropriate plant subclasses.
+- Handle automatically generated database identifiers.
+- Implement repository-level SQL exception handling.
+- Create a reusable database/seed.sql script for the four original plants.
+- Verify plant persistence and retrieval through Java.
+- Continue development on the feature/database branch.
