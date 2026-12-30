@@ -398,3 +398,56 @@
 - Complete and merge the plant model feature branch.
 - Configure the PostgreSQL database.
 - Prepare the database structure for plant storage.
+
+### Issue #9 - Configure PostgreSQL database
+
+#### Completed
+
+- Installed and configured PostgreSQL Server.
+- Installed and configured pgAdmin 4.
+- Created a dedicated database user named greenest_user.
+- Created the greenest database.
+- Verified the local database connection using the dedicated database user.
+- Created the plants table with four columns: id, name, plant_type and height.
+- Configured an automatically generated identity column as the primary key.
+- Selected appropriate PostgreSQL data types.
+- Implemented NOT NULL and CHECK constraints.
+- Verified that zero and negative plant heights are rejected.
+- Verified successful insertion, retrieval and deletion of plant records.
+- Removed temporary test records.
+- Inserted and verified all four original plants.
+- Created the database directory and reusable schema.sql script.
+- Updated DESIGN.md with database configuration, schema and design decisions.
+
+#### What I Learned and Reinforced
+
+- Applied my existing knowledge of PostgreSQL and relational databases to the Greenest project.
+- Refreshed my knowledge of PostgreSQL configuration and pgAdmin 4.
+- Reinforced my understanding of primary keys, identity columns and database constraints.
+- Practiced SQL operations using INSERT, SELECT, DELETE and RETURNING.
+- Reviewed how identity sequences behave after failed insertions and deleted records.
+- Reinforced my understanding of database users and permissions.
+- Applied reusable SQL scripts to support database setup across development environments.
+
+#### Challenges
+
+- Reconfiguring the PostgreSQL development environment.
+- Reviewing the available configuration options in pgAdmin 4.
+- Ensuring that the database structure matched the Greenest project requirements.
+
+#### Solutions
+
+- Applied previous experience with PostgreSQL and relational databases.
+- Reviewed database configuration and constraint settings.
+- Verified database functionality through practical SQL operations.
+- Tested automatic ID generation and height validation.
+- Documented the database structure in database/schema.sql.
+
+#### Next Steps
+
+- Configure the PostgreSQL JDBC dependency in Maven.
+- Implement the DatabaseConnection class.
+- Configure database credentials using environment variables.
+- Verify database connectivity from Java.
+- Implement controlled SQL exception handling.
+- Continue development on the feature/database branch.
