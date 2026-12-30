@@ -14,7 +14,7 @@ public class Cactus extends Plant {
 
     @Override
     public double calculateDailyRequirement() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return LITERS_PER_DAY;
     }
 
     @Override

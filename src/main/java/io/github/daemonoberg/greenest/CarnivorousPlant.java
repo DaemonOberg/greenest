@@ -15,7 +15,7 @@ public class CarnivorousPlant extends Plant {
 
     @Override
     public double calculateDailyRequirement() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return BASE_LITERS_PER_DAY + LITERS_PER_METER * getHeight();
     }
 
     @Override

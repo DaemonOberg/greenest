@@ -11,9 +11,9 @@ public class Main {
         Plant igge = new Cactus("Igge", 0.2);
         Plant meatloaf = new CarnivorousPlant("Meatloaf", 0.7);
 
-        System.out.println(laura.getLiquidType());
-        System.out.println(olof.getLiquidType());
-        System.out.println(igge.getLiquidType());
-        System.out.println(meatloaf.getLiquidType());
+        System.out.println(laura.getName() + " " + laura.calculateDailyRequirement() + " " + "L/day" + " " + "-" + " " + laura.getLiquidType());
+        System.out.println(olof.getName() + " " + olof.calculateDailyRequirement() + " " + "L/day" + " " + "-" + " " + olof.getLiquidType());
+        System.out.println(igge.getName() + " " + igge.calculateDailyRequirement() + " " + "L/day" + " " + "-" + " " + igge.getLiquidType());
+        System.out.println(meatloaf.getName() + " " + meatloaf.calculateDailyRequirement() + " " + "L/day" + " " + "-" + " " +  meatloaf.getLiquidType());
     }
 }

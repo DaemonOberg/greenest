@@ -192,7 +192,20 @@ All calculation constants are declared as `private static final double` and foll
 
 The constants are defined in their respective plant subclasses.
 
-The constants have been implemented, while the calculation methods will be completed through test-driven development.
+All plant-specific liquid requirement calculations have been implemented using named constants and verified through JUnit tests.
+
+## Calculation Verification
+
+| Plant | Height (m) | Daily Requirement (L/day) | Liquid Type |
+|---|---:|---:|---|
+| Laura | 5.0 | 2.5 | TAP_WATER |
+| Olof | 1.0 | 0.5 | TAP_WATER |
+| Igge | 0.2 | 0.02 | MINERAL_WATER |
+| Meatloaf | 0.7 | 0.24 | PROTEIN_DRINK |
+
+All four original plants have been verified through program execution.
+
+Five automated JUnit tests verify the liquid requirement calculations across all three plant types. All five tests pass using Maven.
 
 ## Design Decisions
 
@@ -253,4 +266,3 @@ Database credentials are stored outside the source code.
 - Repository method signatures
 - Database mapping
 - Watering journal queries
-

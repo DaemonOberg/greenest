@@ -355,3 +355,46 @@
 - Create automated unit tests for Cactus and CarnivorousPlant.
 - Verify the expected liquid requirements for all four original plants.
 - Continue development on the feature/plant-model branch.
+
+## 2026-12-30
+
+### Issue #8 - Complete liquid requirement calculations
+
+#### Completed
+
+- Verified the existing palm calculation.
+- Implemented the cactus liquid requirement calculation.
+- Implemented the carnivorous plant liquid requirement calculation.
+- Used named constants for all plant-specific calculations.
+- Created CactusTest and CarnivorousPlantTest.
+- Verified that all five JUnit tests pass using Maven.
+- Updated Main to display plant names, daily liquid requirements and liquid types.
+- Verified the expected results for all four original plants.
+- Verified polymorphism and extensibility.
+- Updated DESIGN.md with calculation verification results.
+
+#### What I learned
+
+- How to implement different calculations through polymorphism.
+- How to use named constants in plant-specific calculations.
+- How to verify calculation results using JUnit.
+- How to extend the plant model without modifying existing calculation methods.
+
+#### Challenges
+
+- Distinguishing between plant height and daily liquid requirements.
+- Using the correct constants and arithmetic operators.
+- Maintaining consistent measurement units.
+
+#### Solutions
+
+- Used a fixed daily requirement for Cactus.
+- Combined the fixed base requirement with the height-dependent requirement for CarnivorousPlant.
+- Verified calculation results through automated tests and program execution.
+- Used meters for plant height and liters per day for liquid requirements.
+
+#### Next steps
+
+- Complete and merge the plant model feature branch.
+- Configure the PostgreSQL database.
+- Prepare the database structure for plant storage.
